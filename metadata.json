@@ -1,0 +1,6 @@
+{
+  "name": "Tontine+ — Tontine-Likilimba-Thierry",
+  "description": "Plateforme complète de gestion de Tontine et Likelemba (RDC, Rwanda, Cameroun, Côte d'Ivoire) avec cotisations Mobile Money multi-opérateurs, tours automatisés, chat temps réel et rapports PDF.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

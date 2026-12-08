@@ -1,0 +1,79 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
+
+@keyframes tontineBubbleRise {
+  0% {
+    transform: translate3d(0, 12vh, 0) scale(0.92);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--bubble-opacity, 0.32);
+  }
+  50% {
+    transform: translate3d(var(--bubble-drift, 18px), -45vh, 0) scale(1.04);
+    opacity: var(--bubble-opacity, 0.32);
+  }
+  88% {
+    opacity: calc(var(--bubble-opacity, 0.32) * 0.85);
+  }
+  100% {
+    transform: translate3d(calc(var(--bubble-drift, 18px) * -0.6), -110vh, 0) scale(0.96);
+    opacity: 0;
+  }
+}
+
+@keyframes tontineBubbleFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(14px, -18px, 0) scale(1.06);
+  }
+}
+
+.tontine-bubble-rise {
+  will-change: transform, opacity;
+  animation: tontineBubbleRise var(--bubble-duration, 22s) linear var(--bubble-delay, 0s) infinite;
+}
+
+.tontine-bubble-float {
+  will-change: transform;
+  animation: tontineBubbleFloat var(--bubble-duration, 14s) ease-in-out var(--bubble-delay, 0s) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tontine-bubble-rise,
+  .tontine-bubble-float {
+    animation: none !important;
+  }
+}
